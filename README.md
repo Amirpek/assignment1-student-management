@@ -1,20 +1,16 @@
 # Student Management System
 
-## Overview
-
-This Java program uses classes, arrays and loops to keep track of five students in Calculus II. It prints their records and compares their GPAs and credits.
+This Java program prints the records of five Calculus II students. It uses loops to find who has the highest GPA and who has earned the most credits.
 
 ## Classes
 
-**Student** has five private fields. The constructor takes the name, ID and major. GPA and credits start at zero. Getters return the values and setters check new data. `updateGPA()` sets the GPA on a 4.0 scale, `addCredits()` increases the credit count and `isHonors()` checks if the GPA is at least 3.5. `toString()` returns one line per student.
+- **Student** takes a name, ID and major. GPA and credits start at zero. Getters and setters control access to the private fields. `updateGPA` replaces the GPA, `addCredits` adds to the current total and `isHonors` checks for a GPA of 3.5 or higher.
+- **Course** stores the course name, instructor and an array of students. This is where the program uses composition. It adds students by index, calculates the average GPA and finds the student with the most credits.
+- **Main** creates the students, adds them to the course and prints the results, including the honors count and total credits.
 
-**Course** stores the course name and instructor. Its constructor creates a `Student[]` of the requested size. This is an example of composition. `addStudent()` fills a seat by index. `courseAverageGPA()` and `highestCreditStudent()` skip empty seats. `toString()` returns the course details.
+## Run
 
-**Main** creates the students and adds them to the course. It uses three static methods to find the highest GPA, count honors students and add up credits.
-
-## How to run
-
-With a JDK installed, run these commands from the project folder.
+Install a JDK and run these commands from the project folder.
 
 ```sh
 cd src
@@ -26,10 +22,10 @@ java Main
 
 ![Student records](docs/screenshots/students.png)
 
-![Course results and student statistics](docs/screenshots/results.png)
+![Course statistics](docs/screenshots/results.png)
 
 ## Reflection
 
-The tricky part was calculating the average. The course has six seats but only five students. Dividing by the array length gives 2.88 instead of 3.46. Counting only the filled seats fixed that problem.
+The course has six seats but only five students. Dividing by the array length gives 2.88 instead of 3.46. I learned to count the students in the loop instead of using the size of the array.
 
-This example helped me understand encapsulation. Both `setGpa()` and `updateGPA()` change the GPA, but only the setter needs to check the range. The rest of the program can use either method without repeating the check.
+Encapsulation keeps the GPA check in one place. Since `updateGPA` calls `setGpa`, both methods apply the same 0–4 limit.

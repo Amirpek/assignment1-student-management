@@ -31,20 +31,19 @@ public class Course {
 
     public double courseAverageGPA() {
         double sum = 0;
-        int count = 0;
+        int enrolled = 0;
 
-        // Empty seats should not lower the average.
         for (Student student : students) {
             if (student != null) {
                 sum += student.getGpa();
-                count++;
+                enrolled++;
             }
         }
 
-        if (count == 0) {
+        if (enrolled == 0) {
             return 0.0;
         }
-        return sum / count;
+        return sum / enrolled;
     }
 
     public Student highestCreditStudent() {

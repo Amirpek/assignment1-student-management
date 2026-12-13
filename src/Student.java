@@ -15,15 +15,19 @@ public final class Student {
         credits = 0;
     }
 
+    private static String requiredText(String value, String field) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(field + " cannot be empty.");
+        }
+        return value.trim();
+    }
+
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Name cannot be empty.");
-        }
-        this.name = name.trim();
+        this.name = requiredText(name, "Name");
     }
 
     public String getId() {
@@ -31,10 +35,7 @@ public final class Student {
     }
 
     public void setId(String id) {
-        if (id == null || id.trim().isEmpty()) {
-            throw new IllegalArgumentException("ID cannot be empty.");
-        }
-        this.id = id.trim();
+        this.id = requiredText(id, "ID");
     }
 
     public String getMajor() {
@@ -42,10 +43,7 @@ public final class Student {
     }
 
     public void setMajor(String major) {
-        if (major == null || major.trim().isEmpty()) {
-            throw new IllegalArgumentException("Major cannot be empty.");
-        }
-        this.major = major.trim();
+        this.major = requiredText(major, "Major");
     }
 
     public double getGpa() {

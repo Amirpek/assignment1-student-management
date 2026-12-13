@@ -3,21 +3,17 @@ import java.util.Locale;
 public class Main {
     public static void main(String[] args) {
         Student[] students = {
-            new Student("Amir Omarov", "26001", "Big Data"),
-            new Student("Dias Karimov", "26002", "Computer Science"),
-            new Student("Amina Sadykova", "26003", "Big Data"),
-            new Student("Arman Isakov", "26004", "Cybersecurity"),
-            new Student("Dana Aliyeva", "26005", "Software Engineering")
+            createStudent("Amir Omarov", "26001", "Big Data", 3.8, 45),
+            createStudent("Dias Karimov", "26002", "Computer Science", 3.2, 60),
+            createStudent("Amina Sadykova", "26003", "Big Data", 3.9, 30),
+            createStudent("Arman Isakov", "26004", "Cybersecurity", 2.9, 25),
+            createStudent("Dana Aliyeva", "26005", "Software Engineering", 3.5, 50)
         };
 
-        double[] gpas = {3.8, 3.2, 3.9, 2.9, 3.5};
-        int[] credits = {45, 60, 30, 25, 50};
         Course course = new Course("Calculus II", "A. Nurkin", 6);
 
         System.out.println("Students");
         for (int i = 0; i < students.length; i++) {
-            students[i].updateGPA(gpas[i]);
-            students[i].addCredits(credits[i]);
             course.addStudent(students[i], i);
             System.out.println(students[i]);
         }
@@ -33,6 +29,13 @@ public class Main {
         System.out.println("Highest GPA: " + top.getName() + " (" + top.getGpa() + ")");
         System.out.println("Honors students: " + countHonors(students));
         System.out.println("Total credits: " + totalCredits(students));
+    }
+
+    private static Student createStudent(String name, String id, String major, double gpa, int credits) {
+        Student student = new Student(name, id, major);
+        student.updateGPA(gpa);
+        student.addCredits(credits);
+        return student;
     }
 
     public static Student getTopStudent(Student[] arr) {
