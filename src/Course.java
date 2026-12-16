@@ -40,18 +40,14 @@ public class Course {
             }
         }
 
-        if (enrolled == 0) {
-            return 0.0;
-        }
+        if (enrolled == 0) return 0;
         return sum / enrolled;
     }
 
     public Student highestCreditStudent() {
         Student highest = null;
         for (Student student : students) {
-            if (student == null) {
-                continue;
-            }
+            if (student == null) continue;
             if (highest == null || student.getCredits() > highest.getCredits()) {
                 highest = student;
             }
