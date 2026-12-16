@@ -2,13 +2,27 @@ import java.util.Locale;
 
 public class Main {
     public static void main(String[] args) {
-        Student[] students = {
-            createStudent("Amir Omarov", "26001", "Big Data", 3.8, 45),
-            createStudent("Dias Karimov", "26002", "Computer Science", 3.2, 60),
-            createStudent("Amina Sadykova", "26003", "Big Data", 3.9, 30),
-            createStudent("Arman Isakov", "26004", "Cybersecurity", 2.9, 25),
-            createStudent("Dana Aliyeva", "26005", "Software Engineering", 3.5, 50)
-        };
+        Student[] students = new Student[5];
+
+        students[0] = new Student("Amir Omarov", "26001", "Big Data");
+        students[0].updateGPA(3.8);
+        students[0].addCredits(45);
+
+        students[1] = new Student("Dias Karimov", "26002", "Computer Science");
+        students[1].updateGPA(3.2);
+        students[1].addCredits(60);
+
+        students[2] = new Student("Amina Sadykova", "26003", "Big Data");
+        students[2].updateGPA(3.9);
+        students[2].addCredits(30);
+
+        students[3] = new Student("Arman Isakov", "26004", "Cybersecurity");
+        students[3].updateGPA(2.9);
+        students[3].addCredits(25);
+
+        students[4] = new Student("Dana Aliyeva", "26005", "Software Engineering");
+        students[4].updateGPA(3.5);
+        students[4].addCredits(50);
 
         Course course = new Course("Calculus II", "A. Nurkin", 6);
 
@@ -31,19 +45,10 @@ public class Main {
         System.out.println("Total credits: " + totalCredits(students));
     }
 
-    private static Student createStudent(String name, String id, String major, double gpa, int credits) {
-        Student student = new Student(name, id, major);
-        student.updateGPA(gpa);
-        student.addCredits(credits);
-        return student;
-    }
-
     public static Student getTopStudent(Student[] arr) {
         Student top = null;
         for (Student student : arr) {
-            if (student == null) {
-                continue;
-            }
+            if (student == null) continue;
             if (top == null || student.getGpa() > top.getGpa()) {
                 top = student;
             }
