@@ -35,25 +35,25 @@ public class Main {
         System.out.println("\nCourse");
         System.out.println(course);
         System.out.printf(Locale.US, "Average GPA: %.2f%n", course.courseAverageGPA());
-        Student highest = course.highestCreditStudent();
-        System.out.println("Most credits: " + highest.getName() + " (" + highest.getCredits() + ")");
+        Student mostCredits = course.highestCreditStudent();
+        System.out.println("Most credits: " + mostCredits.getName() + " (" + mostCredits.getCredits() + ")");
 
         System.out.println("\nStudent statistics");
-        Student top = getTopStudent(students);
-        System.out.println("Highest GPA: " + top.getName() + " (" + top.getGpa() + ")");
+        Student topStudent = getTopStudent(students);
+        System.out.println("Highest GPA: " + topStudent.getName() + " (" + topStudent.getGpa() + ")");
         System.out.println("Honors students: " + countHonors(students));
         System.out.println("Total credits: " + totalCredits(students));
     }
 
     public static Student getTopStudent(Student[] arr) {
-        Student top = null;
+        Student topStudent = null;
         for (Student student : arr) {
             if (student == null) continue;
-            if (top == null || student.getGpa() > top.getGpa()) {
-                top = student;
+            if (topStudent == null || student.getGpa() > topStudent.getGpa()) {
+                topStudent = student;
             }
         }
-        return top;
+        return topStudent;
     }
 
     public static int countHonors(Student[] arr) {
