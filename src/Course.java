@@ -30,18 +30,18 @@ public class Course {
     }
 
     public double courseAverageGPA() {
-        double sum = 0;
+        double gpaSum = 0;
         int enrolled = 0;
 
         for (Student student : students) {
             if (student != null) {
-                sum += student.getGpa();
+                gpaSum += student.getGpa();
                 enrolled++;
             }
         }
 
         if (enrolled == 0) return 0;
-        return sum / enrolled;
+        return gpaSum / enrolled;
     }
 
     public Student highestCreditStudent() {
