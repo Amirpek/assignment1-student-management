@@ -26,6 +26,8 @@ java Main
 
 ## Reflection
 
-The course has six seats but only five students. Dividing by the array length gives 2.88 instead of 3.46. I learned to count the students in the loop instead of using the size of the array.
+## Reflection
 
-Encapsulation keeps the GPA check in one place. Since `updateGPA` calls `setGpa`, both methods apply the same 0–4 limit.
+In this assignment I learned how to create classes and work with arrays of objects in Java. The hardest part for me was calculating the average GPA because some places in the array could be empty.
+
+I also understood why we use private fields and getters and setters. They help prevent incorrect values like negative credits or a GPA higher than 4.
