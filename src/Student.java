@@ -15,6 +15,12 @@ public final class Student {
         credits = 0;
     }
 
+    public String getName() { return name; }
+    public String getId() { return id; }
+    public String getMajor() { return major; }
+    public double getGpa() { return gpa; }
+    public int getCredits() { return credits; }
+
     private static String requiredText(String value, String field) {
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(field + " cannot be empty.");
@@ -22,32 +28,16 @@ public final class Student {
         return value.trim();
     }
 
-    public String getName() {
-        return name;
-    }
-
     public void setName(String name) {
         this.name = requiredText(name, "Name");
-    }
-
-    public String getId() {
-        return id;
     }
 
     public void setId(String id) {
         this.id = requiredText(id, "ID");
     }
 
-    public String getMajor() {
-        return major;
-    }
-
     public void setMajor(String major) {
         this.major = requiredText(major, "Major");
-    }
-
-    public double getGpa() {
-        return gpa;
     }
 
     public void setGpa(double gpa) {
@@ -55,10 +45,6 @@ public final class Student {
             throw new IllegalArgumentException("GPA must be between 0 and 4.");
         }
         this.gpa = gpa;
-    }
-
-    public int getCredits() {
-        return credits;
     }
 
     public void setCredits(int credits) {
@@ -85,7 +71,7 @@ public final class Student {
 
     @Override
     public String toString() {
-        return String.format(Locale.US, "%s | %s | %s | GPA: %.2f | Credits: %d",
-                id, name, major, gpa, credits);
+        return id + " | " + name + " | " + major + " | GPA: "
+                + String.format(Locale.US, "%.2f", gpa) + " | Credits: " + credits;
     }
 }
