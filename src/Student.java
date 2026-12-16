@@ -1,6 +1,8 @@
 import java.util.Locale;
 
 public final class Student {
+    private static final double HONORS_GPA = 3.5;
+
     private String name;
     private String id;
     private String major;
@@ -66,7 +68,7 @@ public final class Student {
     }
 
     public boolean isHonors() {
-        return gpa >= 3.5;
+        return gpa >= HONORS_GPA;
     }
 
     @Override
