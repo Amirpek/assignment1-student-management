@@ -1,4 +1,4 @@
-# Student Management System
+ Student Management System
 
 This Java program prints the records of five Calculus II students. It uses loops to find who has the highest GPA and who has earned the most credits.
 
