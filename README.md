@@ -11,7 +11,6 @@ This Java program prints the records of five Calculus II students. It uses loops
 ## Run
 
 Install a JDK and run these commands from the project folder.
-
 ```sh
 cd src
 javac *.java
